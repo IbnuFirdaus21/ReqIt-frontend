@@ -1,0 +1,38 @@
+import React from 'react';
+
+const ABOUT_FEATURES = [
+    { title: 'Menu Harian', description: 'Pantau menu MBG hari ini secara real-time.' },
+    { title: 'Request Menu', description: 'Sampaikan permintaan menu favoritmu.' },
+    { title: 'Rating & Saran', description: 'Beri penilaian dan masukan atas menu yang disajikan.' },
+    { title: 'Chatbot Yves', description: 'Tanya jawab seputar menu dan nutrisi MBG.' },
+    { title: 'Info Alergi', description: 'Cantumkan kondisi alergi agar tercatat oleh pihak dapur.' }
+];
+
+function AboutSection() {
+    return (
+        <section className="about">
+            <div className="about-content">
+                <h2>Apa itu ReqIt?</h2>
+                <p>
+                    ReqIt adalah sebuah platform digital berbasis website yang dirancang sebagai "Jembatan Komunikasi" interaktif antara penyelenggara program Makan Bergizi Gratis (Dapur MBG) dengan siswa sebagai penerima manfaat.
+                </p>
+                <p style={{ marginTop: '15px' }}>
+                    Melalui ReqIt, siswa dapat memantau menu harian secara transparan, mengajukan permintaan menu favorit,
+                    memberikan rating dan saran, serta mencantumkan preferensi maupun kondisi alergi mereka. Setiap masukan
+                    berupa teks bebas yang dikirim siswa diproses secara otomatis oleh sistem di balik layar, sehingga data
+                    yang diterima pihak Dapur MBG sudah lebih terstruktur dan mudah digunakan untuk perencanaan menu ke depannya.
+                </p>
+                <div className="about-features">
+                    {ABOUT_FEATURES.map((feature) => (
+                        <div key={feature.title} className="about-feature-item">
+                            <h5>{feature.title}</h5>
+                            <p>{feature.description}</p>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </section>
+    );
+}
+
+export default AboutSection;
