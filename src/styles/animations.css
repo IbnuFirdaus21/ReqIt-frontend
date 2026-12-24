@@ -65,6 +65,81 @@
 .notice-ok { animation: rise 0.5s var(--ease-out) backwards; }
 .notice-error, .error-message { animation: shake 0.45s ease; }
 
+/* ---------- Navbar ---------- */
+.navbar > .logo, .nav-auth { animation: drop 0.7s var(--ease-out) backwards; }
+.nav-auth { animation-delay: 0.35s; }
+
+@media (min-width: 769px) {
+    .nav-menu li { animation: drop 0.7s var(--ease-out) backwards; }
+    .nav-menu li:nth-child(1) { animation-delay: 0.08s; }
+    .nav-menu li:nth-child(2) { animation-delay: 0.14s; }
+    .nav-menu li:nth-child(3) { animation-delay: 0.2s; }
+    .nav-menu li:nth-child(4) { animation-delay: 0.26s; }
+    .nav-menu li:nth-child(5) { animation-delay: 0.32s; }
+
+    .nav-menu li > a { position: relative; padding-bottom: 6px; }
+    .nav-menu li > a::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        height: 2px;
+        background: #bed68a;
+        transform: scaleX(0);
+        transform-origin: right;
+        transition: transform 0.35s var(--ease-out);
+    }
+    .nav-menu li > a:hover::after,
+    .nav-menu li > a:focus-visible::after { transform: scaleX(1); transform-origin: left; }
+}
+
+/* Drawer mobile: tetap ter-render supaya bisa meluncur masuk DAN keluar */
+@media (max-width: 768px) {
+    .nav-menu {
+        display: flex;
+        visibility: hidden;
+        transition: transform 0.45s var(--ease-out), visibility 0s linear 0.45s;
+    }
+    .nav-menu.open { visibility: visible; transition-delay: 0s; }
+    .nav-menu.open li { animation: from-left 0.5s var(--ease-out) backwards; }
+    .nav-menu.open li:nth-child(1) { animation-delay: 0.08s; }
+    .nav-menu.open li:nth-child(2) { animation-delay: 0.13s; }
+    .nav-menu.open li:nth-child(3) { animation-delay: 0.18s; }
+    .nav-menu.open li:nth-child(4) { animation-delay: 0.23s; }
+    .nav-menu.open li:nth-child(5) { animation-delay: 0.28s; }
+    .nav-menu.open li:nth-child(6) { animation-delay: 0.33s; }
+
+    .nav-overlay {
+        display: block;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+    }
+    .nav-overlay.open { opacity: 1; visibility: visible; transition-delay: 0s; }
+}
+
+/* ---------- Hero ---------- */
+.hero { position: relative; overflow: hidden; isolation: isolate; }
+.hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: inherit; /* gambar dari .hero di style.css */
+    animation: hero-zoom 9s var(--ease-out) backwards;
+}
+.hero-tag, .hero-desc, .hero .btn-hero { animation: rise 0.9s var(--ease-out) backwards; }
+.hero-tag { display: inline-block; animation-delay: 0.2s; }
+.hero-line { display: block; overflow: hidden; padding-bottom: 0.14em; margin-bottom: -0.14em; }
+.hero-line > span { display: block; animation: line-up 1s var(--ease-out) backwards; }
+.hero-line:nth-child(1) > span { animation-delay: 0.3s; }
+.hero-line:nth-child(2) > span { animation-delay: 0.42s; }
+.hero-line:nth-child(3) > span { animation-delay: 0.54s; }
+.hero .hero-desc { animation-name: rise-soft; animation-delay: 0.8s; }
+.hero .btn-hero { animation-delay: 0.95s; }
+@keyframes rise-soft { from { opacity: 0; transform: translateY(20px); } }
+
 /* ---------- Hormati setelan "kurangi animasi" di perangkat ---------- */
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
