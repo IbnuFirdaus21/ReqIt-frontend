@@ -186,6 +186,15 @@
 .stars-trigger span:nth-child(5) { transition-delay: 0.16s; }
 .stars-trigger:hover span { color: #f1c40f; transform: translateY(-4px) scale(1.15); }
 
+/* ---------- Request & saran ---------- */
+.request-input-container { transition: border-color 0.3s ease, box-shadow 0.3s ease; }
+.request-input-container:focus-within { border-color: #3f6f4e; box-shadow: 0 0 0 4px rgba(63, 111, 78, 0.14); }
+.btn-send { transition: transform 0.3s var(--ease-pop); }
+.btn-send:hover { transform: translateX(5px) scale(1.12); }
+.btn-send:active { transform: translateX(10px) scale(0.9); }
+.feedback-container textarea { transition: border-color 0.3s ease, box-shadow 0.3s ease; }
+.feedback-container textarea:focus { box-shadow: 0 0 0 4px rgba(63, 111, 78, 0.12); }
+
 /* ---------- Hormati setelan "kurangi animasi" di perangkat ---------- */
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }

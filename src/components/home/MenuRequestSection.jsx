@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import Reveal from '../common/Reveal';
 import { sendRequest } from '../../services/api';
 
 function MenuRequestSection({ isLoggedIn, user, onRequireAuth }) {
@@ -26,8 +27,8 @@ function MenuRequestSection({ isLoggedIn, user, onRequireAuth }) {
 
     return (
         <section className="request" id="request">
-            <h3>Kirim menu permintaan anda</h3>
-            <div className="request-input-container">
+            <Reveal as="h3">Kirim menu permintaan anda</Reveal>
+            <Reveal className="request-input-container" delay={100}>
                 <input
                     type="text"
                     placeholder="Tulis permintaan anda"
@@ -39,9 +40,9 @@ function MenuRequestSection({ isLoggedIn, user, onRequireAuth }) {
                     }}
                 />
                 <button className="btn-send" type="button" onClick={handleSendRequest}>➤</button>
-            </div>
+            </Reveal>
             {requestNotif && (
-                <p style={{ color: requestNotif.includes('berhasil') ? 'green' : 'red', marginTop: '10px' }}>
+                <p key={requestNotif} className={requestNotif.includes('berhasil') ? 'notice-ok' : 'notice-error'} style={{ color: requestNotif.includes('berhasil') ? 'green' : 'red', marginTop: '10px' }}>
                     {requestNotif}
                 </p>
             )}

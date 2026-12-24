@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import Reveal from '../common/Reveal';
 import { sendFeedback } from '../../services/api';
 
 function FeedbackSection({ isLoggedIn, user, onRequireAuth }) {
@@ -26,7 +27,7 @@ function FeedbackSection({ isLoggedIn, user, onRequireAuth }) {
 
     return (
         <section className="feedback" id="feedback">
-            <div className="feedback-container">
+            <Reveal variant="left" className="feedback-container">
                 <h3>Kirim Saran Anda</h3>
                 <p className="feedback-subtitle">
                     Bantu kami meningkatkan kualitas program MBG dengan saran kamu
@@ -48,7 +49,7 @@ function FeedbackSection({ isLoggedIn, user, onRequireAuth }) {
                     Kirim Saran
                 </button>
                 {feedbackMessage && (
-                    <p style={{
+                    <p key={feedbackMessage} className={feedbackMessage.includes('berhasil') ? 'notice-ok' : 'notice-error'} style={{
                         color: feedbackMessage.includes('berhasil') ? '#2D6A4F' : '#dc3545',
                         marginTop: '12px',
                         fontSize: '13px'
@@ -56,7 +57,7 @@ function FeedbackSection({ isLoggedIn, user, onRequireAuth }) {
                         {feedbackMessage}
                     </p>
                 )}
-            </div>
+            </Reveal>
         </section>
     );
 }
