@@ -57,7 +57,7 @@ function Login_admin() {
                         ></i>
                     </div>
 
-                    {error && <p className="error-message">{error}</p>}
+                    {error && <p key={error} className="error-message">{error}</p>}
 
                     <button
                         type="button"

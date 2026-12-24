@@ -53,7 +53,7 @@ function Login() {
                 </div>
                 <div className="right-content">
                     <h3 className="form-title">Login</h3>
-                    {error && <div className="error-message">{error}</div>}
+                    {error && <div key={error} className="error-message">{error}</div>}
                     <form onSubmit={handleSubmit}>
                         <div className="input-group">
                             <input

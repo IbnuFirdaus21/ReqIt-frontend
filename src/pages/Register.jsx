@@ -108,9 +108,9 @@ function Register() {
 
                 <div className="right-content">
                     <h3 className="form-title">Register</h3>
-                    {error && <div className="error-message">{error}</div>}
+                    {error && <div key={error} className="error-message">{error}</div>}
                     {successMessage && (
-                        <div style={{
+                        <div className="notice-ok" style={{
                             backgroundColor: '#e8f5e9',
                             color: '#2D6A4F',
                             padding: '10px 14px',
