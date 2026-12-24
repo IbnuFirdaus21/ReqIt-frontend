@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
-import './Login.css'; // Import file CSS terpisah
+import './Login.css';
 
 function Login() {
     const [showPassword, setShowPassword] = useState(false);
@@ -14,15 +14,11 @@ function Login() {
     const navigate = useNavigate();
     const { login } = useAuth();
 
-    const togglePassword = () => {
-        setShowPassword(!showPassword);
-    };
-
     const handleChange = (e) => {
-        setFormData({
-            ...formData,
+        setFormData(prev => ({
+            ...prev,
             [e.target.name]: e.target.value
-        });
+        }));
     };
 
     const handleSubmit = async (e) => {
@@ -60,8 +56,8 @@ function Login() {
                     {error && <div className="error-message">{error}</div>}
                     <form onSubmit={handleSubmit}>
                         <div className="input-group">
-                            <input 
-                                type="text" 
+                            <input
+                                type="email"
                                 name="email"
                                 placeholder="Email"
                                 value={formData.email}
@@ -70,18 +66,30 @@ function Login() {
                             />
                         </div>
                         <div className="input-group">
-                            <input 
-                                type={showPassword ? "text" : "password"} 
+                            <input
+                                type={showPassword ? 'text' : 'password'}
                                 name="password"
                                 placeholder="Password"
                                 value={formData.password}
                                 onChange={handleChange}
+                                required
                             />
-                            <span className="eye-btn" onClick={togglePassword}>
-                                {showPassword ? '👁️' : '👁️'}
+                            <span
+                                className="eye-btn"
+                                onClick={() => setShowPassword(prev => !prev)}
+                                title={showPassword ? 'Sembunyikan password' : 'Tampilkan password'}
+                            >
+                                {showPassword ? '🙈' : '👁️'}
                             </span>
                         </div>
-                        <Link to="/forgot-password" className="forgot-pass">Recover Password ?</Link>
+                        <button
+                            type="button"
+                            className="forgot-pass"
+                            style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', marginLeft: 'auto', display: 'block' }}
+                            onClick={() => setError('Fitur recover password belum tersedia. Hubungi admin sekolah.')}
+                        >
+                            Recover Password ?
+                        </button>
                         <button type="submit" className="btn-submit" disabled={loading}>
                             {loading ? 'Processing...' : 'Sign In'}
                         </button>

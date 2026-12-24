@@ -16,67 +16,74 @@ function Register() {
     const [hasAllergy, setHasAllergy] = useState(false);
     const [allergyType, setAllergyType] = useState('');
     const [error, setError] = useState('');
+    const [successMessage, setSuccessMessage] = useState('');
     const [loading, setLoading] = useState(false);
     const navigate = useNavigate();
 
-    const togglePassword = () => {
-        setShowPassword(!showPassword);
-    };
-
-    const toggleConfirmPassword = () => {
-        setShowConfirmPassword(!showConfirmPassword);
-    };
-
     const handleChange = (e) => {
-        setFormData({
-            ...formData,
+        setFormData(prev => ({
+            ...prev,
             [e.target.name]: e.target.value
-        });
+        }));
     };
 
     const handleAllergyChange = (e) => {
         const isYes = e.target.value === 'yes';
         setHasAllergy(isYes);
-        if (!isYes) setAllergyType('');
+        if (!isYes) {
+            setAllergyType('');
+            setFormData(prev => ({ ...prev, allergies: [] }));
+        }
     };
 
     const handleAllergyInput = (e) => {
-        // Pisahkan input alergi dengan koma
-        const allergiesArray = e.target.value.split(',').map(item => item.trim());
-        setFormData({
-            ...formData,
+        const allergiesArray = e.target.value
+            .split(',')
+            .map(item => item.trim())
+            .filter(Boolean);
+        setFormData(prev => ({
+            ...prev,
             allergies: allergiesArray
-        });
+        }));
     };
 
     const handleSubmit = async (e) => {
         e.preventDefault();
         setError('');
-        setLoading(true);
+        setSuccessMessage('');
+
+        if (formData.password.length < 6) {
+            setError('Password minimal 6 karakter');
+            return;
+        }
 
         if (formData.password !== formData.confirmPassword) {
             setError('Password dan konfirmasi password tidak cocok');
-            setLoading(false);
             return;
         }
 
         if (hasAllergy && !allergyType) {
             setError('Mohon pilih jenis alergi: reaksi medis atau sekadar tidak suka');
-            setLoading(false);
             return;
         }
 
+        if (hasAllergy && formData.allergies.length === 0) {
+            setError('Mohon sebutkan minimal satu alergi atau makanan yang tidak disukai');
+            return;
+        }
+
+        setLoading(true);
         try {
             await registerUser({
                 email: formData.email,
                 nis: formData.nis,
                 password: formData.password,
-                hasAllergy: hasAllergy,
+                hasAllergy,
                 allergyType: hasAllergy ? allergyType : null,
                 allergiesDetails: formData.allergies.join(', ')
             });
-            alert('Registrasi berhasil! Silakan login.');
-            navigate('/login');
+            setSuccessMessage('Registrasi berhasil! Mengalihkan ke halaman login...');
+            setTimeout(() => navigate('/login'), 1200);
         } catch (err) {
             setError(err.message || 'Terjadi kesalahan');
         } finally {
@@ -102,11 +109,23 @@ function Register() {
                 <div className="right-content">
                     <h3 className="form-title">Register</h3>
                     {error && <div className="error-message">{error}</div>}
+                    {successMessage && (
+                        <div style={{
+                            backgroundColor: '#e8f5e9',
+                            color: '#2D6A4F',
+                            padding: '10px 14px',
+                            borderRadius: '8px',
+                            fontSize: '13px',
+                            marginBottom: '14px'
+                        }}>
+                            {successMessage}
+                        </div>
+                    )}
 
                     <form onSubmit={handleSubmit}>
                         <div className="input-group">
-                            <input 
-                                type="email" 
+                            <input
+                                type="email"
                                 name="email"
                                 placeholder="Email"
                                 value={formData.email}
@@ -116,8 +135,8 @@ function Register() {
                         </div>
 
                         <div className="input-group">
-                            <input 
-                                type="text" 
+                            <input
+                                type="text"
                                 name="nis"
                                 placeholder="Nomor Induk Sekolah (NIS)"
                                 value={formData.nis}
@@ -127,50 +146,57 @@ function Register() {
                         </div>
 
                         <div className="input-group">
-                            <input 
-                                type={showPassword ? "text" : "password"} 
+                            <input
+                                type={showPassword ? 'text' : 'password'}
                                 name="password"
                                 placeholder="Password"
                                 value={formData.password}
                                 onChange={handleChange}
                                 required
                             />
-                            <span className="eye-btn" onClick={togglePassword}>
-                                {showPassword ? '👁️' : '👁️'}
+                            <span
+                                className="eye-btn"
+                                onClick={() => setShowPassword(prev => !prev)}
+                                title={showPassword ? 'Sembunyikan password' : 'Tampilkan password'}
+                            >
+                                {showPassword ? '🙈' : '👁️'}
                             </span>
                         </div>
 
                         <div className="input-group">
-                            <input 
-                                type={showConfirmPassword ? "text" : "password"} 
+                            <input
+                                type={showConfirmPassword ? 'text' : 'password'}
                                 name="confirmPassword"
                                 placeholder="Konfirmasi Password"
                                 value={formData.confirmPassword}
                                 onChange={handleChange}
                                 required
                             />
-                            <span className="eye-btn" onClick={toggleConfirmPassword}>
-                                {showConfirmPassword ? '👁️' : '👁️'}
+                            <span
+                                className="eye-btn"
+                                onClick={() => setShowConfirmPassword(prev => !prev)}
+                                title={showConfirmPassword ? 'Sembunyikan password' : 'Tampilkan password'}
+                            >
+                                {showConfirmPassword ? '🙈' : '👁️'}
                             </span>
                         </div>
 
-                        {/* Fitur Alergi yang kamu tambahkan */}
                         <div className="allergy-section">
                             <label className="allergy-label">Apakah kamu memiliki alergi makanan?</label>
                             <div className="radio-group">
                                 <label className="radio-option">
-                                    <input 
-                                        type="radio" 
-                                        name="hasAllergy" 
+                                    <input
+                                        type="radio"
+                                        name="hasAllergy"
                                         value="yes"
                                         onChange={handleAllergyChange}
                                     />
                                     <span>Ya</span>
                                 </label>
                                 <label className="radio-option">
-                                    <input 
-                                        type="radio" 
-                                        name="hasAllergy" 
+                                    <input
+                                        type="radio"
+                                        name="hasAllergy"
                                         value="no"
                                         onChange={handleAllergyChange}
                                         defaultChecked
@@ -213,8 +239,8 @@ function Register() {
                                 </div>
 
                                 <div className="input-group">
-                                    <input 
-                                        type="text" 
+                                    <input
+                                        type="text"
                                         placeholder="Sebutkan alergi (pisahkan dengan koma, contoh: susu, telur, kacang)"
                                         onChange={handleAllergyInput}
                                     />
