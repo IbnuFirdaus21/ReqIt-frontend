@@ -195,6 +195,13 @@
 .feedback-container textarea { transition: border-color 0.3s ease, box-shadow 0.3s ease; }
 .feedback-container textarea:focus { box-shadow: 0 0 0 4px rgba(63, 111, 78, 0.12); }
 
+/* ---------- Footer ---------- */
+.footer-col a { transition: opacity 0.25s ease, transform 0.25s var(--ease-out); }
+.footer-col a:hover { opacity: 1; transform: translateX(4px); }
+.footer-col .app-downloads a:hover { transform: none; }
+.app-downloads img { transition: transform 0.3s var(--ease-pop); }
+.app-downloads img:hover { transform: translateY(-4px) scale(1.15); }
+
 /* ---------- Hormati setelan "kurangi animasi" di perangkat ---------- */
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
