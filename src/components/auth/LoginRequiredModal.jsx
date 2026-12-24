@@ -4,15 +4,14 @@ import { useNavigate } from 'react-router-dom';
 function LoginRequiredModal({ isOpen, onClose }) {
     const navigate = useNavigate();
 
-    if (!isOpen) return null;
-
     return (
         <div
+            className={`login-modal ${isOpen ? 'show' : ''}`}
             onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
             style={{
                 position: 'fixed', inset: 0,
                 background: 'rgba(0,0,0,0.45)',
-                display: 'flex', alignItems: 'center', justifyContent: 'center',
+                alignItems: 'center', justifyContent: 'center',
                 zIndex: 2000, padding: '20px'
             }}
         >

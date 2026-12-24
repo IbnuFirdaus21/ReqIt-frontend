@@ -202,6 +202,30 @@
 .app-downloads img { transition: transform 0.3s var(--ease-pop); }
 .app-downloads img:hover { transform: translateY(-4px) scale(1.15); }
 
+/* ---------- Modal (buka & tutup) ---------- */
+.modal, .login-modal {
+    display: flex;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0s linear 0.25s;
+}
+.modal.show, .login-modal.show { opacity: 1; visibility: visible; transition-delay: 0s; }
+.modal-box, .login-modal > div {
+    transform: translateY(24px) scale(0.94);
+    transition: transform 0.25s ease;
+}
+.modal.show .modal-box, .login-modal.show > div {
+    transform: none;
+    transition: transform 0.5s var(--ease-pop);
+}
+.login-modal button { transition: transform 0.2s ease; }
+.login-modal button:hover { transform: translateY(-2px); }
+.login-modal button:active { transform: scale(0.97); }
+
+.star-select span { display: inline-block; cursor: pointer; transition: transform 0.2s var(--ease-pop); }
+.star-select span:hover { transform: scale(1.25); }
+.star-select span.active { animation: star-pop 0.35s ease; }
+
 /* ---------- Hormati setelan "kurangi animasi" di perangkat ---------- */
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }

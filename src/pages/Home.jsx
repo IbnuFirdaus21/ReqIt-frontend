@@ -54,7 +54,6 @@ function Home() {
 
     const handleCloseRating = () => {
         setShowRatingModal(false);
-        setRatingTargetMenu({ id: null, name: '' });
     };
 
     return (

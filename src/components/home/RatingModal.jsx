@@ -83,6 +83,8 @@ function RatingModal({ isOpen, menu, user, isLoggedIn, onClose, onRequireAuth })
                 />
                 {ratingMessage && (
                     <p
+                        key={ratingMessage}
+                        className={ratingMessage.includes('berhasil') ? 'notice-ok' : 'notice-error'}
                         style={{
                             marginTop: '5px',
                             fontSize: '12px',
