@@ -140,6 +140,26 @@
 .hero .btn-hero { animation-delay: 0.95s; }
 @keyframes rise-soft { from { opacity: 0; transform: translateY(20px); } }
 
+/* ---------- Tentang ---------- */
+.about-feature-item { position: relative; border-left-color: transparent; }
+.about-feature-item::before {
+    content: '';
+    position: absolute;
+    left: -2px;
+    top: 0;
+    width: 2px;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.4);
+    transform-origin: top;
+    transition: background 0.3s ease;
+}
+.about-feature-item.is-visible::before {
+    animation: draw-y 0.9s var(--ease-out) calc(var(--reveal-delay, 0ms) + 150ms) backwards;
+}
+.about-feature-item h5 { transition: transform 0.3s var(--ease-out); }
+.about-feature-item:hover::before { background: white; }
+.about-feature-item:hover h5 { transform: translateX(5px); }
+
 /* ---------- Hormati setelan "kurangi animasi" di perangkat ---------- */
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
