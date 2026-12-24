@@ -1,4 +1,5 @@
 import React from 'react';
+import CountUp from '../common/CountUp';
 
 const cardStyle = (borderColor = '#e8f5e9') => ({
     background: 'white',
@@ -34,27 +35,27 @@ function AllergySummaryPanel({ isActive, allergySummary }) {
                         gap: '16px',
                         marginBottom: '32px'
                     }}>
-                        <div style={cardStyle('#e8f5e9')}>
+                        <div className="stat-card" style={cardStyle('#e8f5e9')}>
                             <p style={{ fontSize: '36px', fontWeight: '700', color: '#2D6A4F', margin: '0 0 6px' }}>
-                                {allergySummary.totalAllergyStudents}
+                                <CountUp value={allergySummary.totalAllergyStudents} isActive={isActive} />
                             </p>
                             <p style={{ fontSize: '12px', color: '#888', margin: 0 }}>
                                 Total Siswa dengan Alergi
                             </p>
                         </div>
 
-                        <div style={cardStyle('#fdecea')}>
+                        <div className="stat-card" style={cardStyle('#fdecea')}>
                             <p style={{ fontSize: '36px', fontWeight: '700', color: '#c0392b', margin: '0 0 6px' }}>
-                                {allergySummary.totalMedis ?? 0}
+                                <CountUp value={allergySummary.totalMedis} isActive={isActive} />
                             </p>
                             <p style={{ fontSize: '12px', color: '#888', margin: 0 }}>
                                 Alergi Medis
                             </p>
                         </div>
 
-                        <div style={cardStyle('#fff3e0')}>
+                        <div className="stat-card" style={cardStyle('#fff3e0')}>
                             <p style={{ fontSize: '36px', fontWeight: '700', color: '#a15c00', margin: '0 0 6px' }}>
-                                {allergySummary.totalPreferensi ?? 0}
+                                <CountUp value={allergySummary.totalPreferensi} isActive={isActive} />
                             </p>
                             <p style={{ fontSize: '12px', color: '#888', margin: 0 }}>
                                 Preferensi (Tidak Suka)
@@ -62,9 +63,9 @@ function AllergySummaryPanel({ isActive, allergySummary }) {
                         </div>
 
                         {allergySummary.allergyStats?.slice(0, 5).map((item, index) => (
-                            <div key={index} style={cardStyle('#e8f5e9')}>
+                            <div key={index} className="stat-card" style={cardStyle('#e8f5e9')}>
                                 <p style={{ fontSize: '36px', fontWeight: '700', color: '#3F6F4E', margin: '0 0 6px' }}>
-                                    {item.total}
+                                    <CountUp value={item.total} isActive={isActive} />
                                 </p>
                                 <p style={{ fontSize: '12px', color: '#888', margin: 0, textTransform: 'capitalize' }}>
                                     {item.allergy}
@@ -73,7 +74,7 @@ function AllergySummaryPanel({ isActive, allergySummary }) {
                         ))}
                     </div>
 
-                    <div style={{
+                    <div className="panel-block" style={{
                         background: 'white',
                         borderRadius: '16px',
                         padding: '24px',
@@ -104,7 +105,7 @@ function AllergySummaryPanel({ isActive, allergySummary }) {
                                         height: '8px',
                                         overflow: 'hidden'
                                     }}>
-                                        <div style={{
+                                        <div className="allergy-bar" style={{
                                             height: '100%',
                                             borderRadius: '50px',
                                             background: '#3F6F4E',
@@ -117,7 +118,7 @@ function AllergySummaryPanel({ isActive, allergySummary }) {
                         })}
                     </div>
 
-                    <div style={{
+                    <div className="panel-block" style={{
                         background: 'white',
                         borderRadius: '16px',
                         padding: '24px',
@@ -139,7 +140,7 @@ function AllergySummaryPanel({ isActive, allergySummary }) {
                                 </thead>
                                 <tbody>
                                     {allergySummary.allergyUsers?.map((student, index) => (
-                                        <tr key={index} style={{ borderBottom: '1px solid #f5f5f5' }}>
+                                        <tr key={index} className="allergy-row" style={{ borderBottom: '1px solid #f5f5f5' }}>
                                             <td style={{ padding: '12px 16px', color: '#888' }}>
                                                 {student.nis}
                                             </td>
