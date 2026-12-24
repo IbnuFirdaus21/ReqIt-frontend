@@ -5,7 +5,7 @@ import { sendChatMessage } from '../../services/api';
 const INITIAL_MESSAGES = [
     {
         type: 'bot',
-        text: 'Halo Perkenalkan saya Yves, Saya adalah ai asistant yang membantu anda menjawab pertanyaan mengenai menu makanan MBG hari ini.',
+        text: 'Halo! Perkenalkan saya Luna, asisten AI yang siap membantu Anda menjawab pertanyaan mengenai menu makanan dan kandungan gizi MBG hari ini.',
         time: '02:22 AM'
     }
 ];
@@ -114,7 +114,7 @@ function ChatbotWidget() {
                                         <img src="assets/img/chatbot.png" alt="bot" />
                                     </div>
                                     <div className="msg-content">
-                                        <div className="msg-meta">Yves <span>{msg.time}</span></div>
+                                        <div className="msg-meta">Luna <span>{msg.time}</span></div>
                                         <div className="msg-bubble">
                                             <ReactMarkdown>{msg.text}</ReactMarkdown>
                                         </div>
@@ -139,7 +139,7 @@ function ChatbotWidget() {
                                 <img src="assets/img/chatbot.png" alt="bot" />
                             </div>
                             <div className="msg-content">
-                                <div className="msg-meta">Yves <span>{formatCurrentTime()}</span></div>
+                                <div className="msg-meta">Luna <span>{formatCurrentTime()}</span></div>
                                 <div className="msg-bubble typing-indicator">
                                     <span></span>
                                     <span></span>

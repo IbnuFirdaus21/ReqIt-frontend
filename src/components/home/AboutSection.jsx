@@ -4,7 +4,7 @@ const ABOUT_FEATURES = [
     { title: 'Menu Harian', description: 'Pantau menu MBG hari ini secara real-time.' },
     { title: 'Request Menu', description: 'Sampaikan permintaan menu favoritmu.' },
     { title: 'Rating & Saran', description: 'Beri penilaian dan masukan atas menu yang disajikan.' },
-    { title: 'Chatbot Yves', description: 'Tanya jawab seputar menu dan nutrisi MBG.' },
+    { title: 'Chatbot Luna', description: 'Tanya jawab seputar menu dan nutrisi MBG.' },
     { title: 'Info Alergi', description: 'Cantumkan kondisi alergi agar tercatat oleh pihak dapur.' }
 ];
 
