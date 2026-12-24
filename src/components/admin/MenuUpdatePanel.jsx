@@ -122,7 +122,7 @@ function MenuUpdatePanel({ isActive }) {
                     />
                     <button type="submit" className="btn-upload">Unggah</button>
                     {menuSubmitMessage && (
-                        <p style={{ marginTop: '10px', color: menuSubmitMessage.includes('berhasil') ? 'green' : 'red' }}>
+                        <p key={menuSubmitMessage} className={menuSubmitMessage.includes('berhasil') ? 'notice-ok' : 'notice-error'} style={{ marginTop: '10px', color: menuSubmitMessage.includes('berhasil') ? 'green' : 'red' }}>
                             {menuSubmitMessage}
                         </p>
                     )}

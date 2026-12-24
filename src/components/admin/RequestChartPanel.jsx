@@ -1,5 +1,6 @@
 import React from 'react';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
+import { prefersReducedMotion } from '../../utils/motion';
 
 function RequestChartPanel({ isActive, chartData }) {
     return (
@@ -18,7 +19,13 @@ function RequestChartPanel({ isActive, chartData }) {
                         <XAxis dataKey="food" />
                         <YAxis />
                         <Tooltip />
-                        <Bar dataKey="total" fill="#F0E491" />
+                        <Bar
+                            dataKey="total"
+                            fill="#F0E491"
+                            isAnimationActive={!prefersReducedMotion()}
+                            animationDuration={900}
+                            animationEasing="ease-out"
+                        />
                     </BarChart>
                 </ResponsiveContainer>
             </div>

@@ -289,6 +289,80 @@
 .eye-btn:hover { opacity: 0.7; }
 .eye-btn:hover, .toggle-password:hover { transform: translateY(-50%) scale(1.2); }
 
+/* ---------- Dashboard admin ---------- */
+.admin-dashboard .sidebar .logo,
+.admin-dashboard .sidebar-label,
+.admin-dashboard .nav-item { animation: from-left 0.6s var(--ease-out) backwards; }
+.admin-dashboard .nav-item:nth-child(1) { animation-delay: 0.08s; }
+.admin-dashboard .nav-item:nth-child(2) { animation-delay: 0.14s; }
+.admin-dashboard .nav-item:nth-child(3) { animation-delay: 0.2s; }
+.admin-dashboard .nav-item:nth-child(4) { animation-delay: 0.26s; }
+
+.admin-dashboard .nav-item { position: relative; }
+.admin-dashboard .nav-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 22%;
+    width: 3px;
+    height: 56%;
+    border-radius: 3px;
+    background: var(--primary-green);
+    transform: scaleY(0);
+    transition: transform 0.35s var(--ease-out);
+}
+.admin-dashboard .nav-item.active::before { transform: scaleY(1); }
+.admin-dashboard .nav-item i { transition: transform 0.3s var(--ease-pop); }
+.admin-dashboard .nav-item:hover i { transform: scale(1.2) rotate(-6deg); }
+
+.admin-avatar-btn { transition: transform 0.25s var(--ease-pop); }
+.admin-avatar-btn:hover { transform: scale(1.1); }
+.admin-avatar-menu { transform-origin: top right; animation: scale-in 0.25s var(--ease-out) backwards; }
+
+/* Panel berganti display none -> block, jadi animasinya terulang tiap dibuka */
+.admin-dashboard .greeting, .admin-dashboard .page-title, .admin-dashboard .tabs,
+.admin-dashboard .content-area > h2, .admin-dashboard .chart-container,
+.admin-dashboard .panel-block { animation: rise 0.6s var(--ease-out) backwards; }
+.admin-dashboard .page-title { animation-delay: 0.05s; }
+.admin-dashboard .chart-container, .admin-dashboard .panel-block { animation-delay: 0.12s; }
+.admin-dashboard .chart-container + .chart-container,
+.admin-dashboard .panel-block + .panel-block { animation-delay: 0.22s; }
+
+.admin-dashboard .image-placeholder { transition: border-color 0.3s ease; }
+.admin-dashboard .image-placeholder:hover { border-color: #6B9080; }
+.admin-dashboard .image-placeholder img { animation: scale-in 0.5s var(--ease-out) backwards; }
+.admin-dashboard .form-input, .admin-dashboard .form-textarea { transition: border-color 0.3s ease, box-shadow 0.3s ease; }
+.admin-dashboard .form-input:focus, .admin-dashboard .form-textarea:focus {
+    border-color: #6B9080;
+    box-shadow: 0 0 0 4px rgba(107, 144, 128, 0.16);
+}
+
+.admin-dashboard .tab { transition: color 0.25s ease; }
+.admin-dashboard .tab:hover { color: #777; }
+.admin-dashboard .tab.active:hover { color: #333; }
+.admin-dashboard .tab.active::after { animation: draw-x 0.4s var(--ease-out) backwards; }
+
+.admin-dashboard .msg-card, .stat-card { animation: rise 0.55s var(--ease-out) backwards; }
+.allergy-row { animation: rise-soft 0.45s var(--ease-out) backwards; }
+.admin-dashboard .msg-card:nth-child(2), .stat-card:nth-child(2), .allergy-row:nth-child(2) { animation-delay: 0.06s; }
+.admin-dashboard .msg-card:nth-child(3), .stat-card:nth-child(3), .allergy-row:nth-child(3) { animation-delay: 0.12s; }
+.admin-dashboard .msg-card:nth-child(4), .stat-card:nth-child(4), .allergy-row:nth-child(4) { animation-delay: 0.18s; }
+.admin-dashboard .msg-card:nth-child(5), .stat-card:nth-child(5), .allergy-row:nth-child(5) { animation-delay: 0.24s; }
+.admin-dashboard .msg-card:nth-child(n+6), .stat-card:nth-child(n+6), .allergy-row:nth-child(n+6) { animation-delay: 0.3s; }
+
+.admin-dashboard .msg-card:hover { box-shadow: 0 16px 36px rgba(0, 0, 0, 0.09); }
+.admin-dashboard .msg-arrow { transition: transform 0.3s var(--ease-out), color 0.3s ease; }
+.admin-dashboard .msg-card:hover .msg-arrow { transform: translate(5px, -50%); color: #6B9080; }
+
+.stat-card { transition: transform 0.3s var(--ease-out); }
+.stat-card:hover { transform: translateY(-4px); }
+.allergy-bar { animation: fill-width 1s var(--ease-out) 0.3s backwards; }
+.allergy-row { transition: background 0.2s ease; }
+.allergy-row:hover { background: #f8faf8; }
+
+.admin-bottom-nav-item i { transition: transform 0.35s var(--ease-pop); }
+.admin-bottom-nav-item.active i { transform: translateY(-3px) scale(1.15); }
+
 /* ---------- Hormati setelan "kurangi animasi" di perangkat ---------- */
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
