@@ -1,0 +1,78 @@
+/* ==========================================================
+   ANIMASI REQIT
+   Semua gerakan dikumpulkan di sini. Diimpor paling akhir di
+   index.js supaya bisa menimpa style halaman.
+   Keyframe masuk memakai fill "backwards" agar transform tidak
+   terkunci dan efek hover tetap jalan setelahnya.
+   ========================================================== */
+:root {
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes rise      { from { opacity: 0; transform: translateY(28px); } }
+@keyframes drop      { from { opacity: 0; transform: translateY(-18px); } }
+@keyframes from-left { from { opacity: 0; transform: translateX(-36px); } }
+@keyframes from-right{ from { opacity: 0; transform: translateX(28px); } }
+@keyframes scale-in  { from { opacity: 0; transform: scale(0.92); } }
+@keyframes pop       { from { opacity: 0; transform: scale(0.4); } }
+@keyframes line-up   { from { transform: translateY(110%); } }
+@keyframes draw-x    { from { transform: scaleX(0); } }
+@keyframes draw-y    { from { transform: scaleY(0); } }
+@keyframes fill-width{ from { width: 0; } }
+@keyframes hero-zoom { from { transform: scale(1.14); } to { transform: scale(1); } }
+@keyframes float     { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+@keyframes ring      { from { transform: scale(1); opacity: 0.7; } to { transform: scale(1.7); opacity: 0; } }
+@keyframes spin      { to { transform: rotate(360deg); } }
+@keyframes star-pop  { 40% { transform: scale(1.4) rotate(-10deg); } }
+@keyframes shake {
+    20%, 60% { transform: translateX(-7px); }
+    40%, 80% { transform: translateX(7px); }
+}
+
+/* ---------- Muncul saat di-scroll (komponen Reveal) ---------- */
+.reveal { opacity: 0; }
+.reveal.is-visible {
+    opacity: 1;
+    animation: rise 0.8s var(--ease-out) var(--reveal-delay, 0ms) backwards;
+}
+.reveal-left.is-visible { animation-name: from-left; }
+.reveal-scale.is-visible { animation-name: scale-in; }
+
+/* ---------- Umum: tombol & notifikasi ---------- */
+.btn-submit:active, .btn-confirm:active, .btn-hero:active, .btn-register:active,
+.btn-cancel:active, .btn-login:active, .btn-logout:active,
+.admin-dashboard .btn-upload:active, .admin-dashboard .btn-add-image:active {
+    transform: scale(0.96);
+}
+.btn-cancel, .btn-logout { transition: transform 0.2s ease, filter 0.2s ease; }
+.btn-cancel:hover, .btn-logout:hover { transform: translateY(-2px); filter: brightness(0.95); }
+
+.btn-submit:disabled, .btn-login:disabled { cursor: wait; opacity: 0.85; }
+.btn-submit:disabled::before, .btn-login:disabled::before {
+    content: '';
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    margin-right: 10px;
+    vertical-align: -2px;
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+}
+
+.notice-ok { animation: rise 0.5s var(--ease-out) backwards; }
+.notice-error, .error-message { animation: shake 0.45s ease; }
+
+/* ---------- Hormati setelan "kurangi animasi" di perangkat ---------- */
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0s !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        transition-delay: 0s !important;
+    }
+}
