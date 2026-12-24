@@ -1,26 +1,43 @@
 import { API_BASE_URL } from '../constants';
 
-// Helper internal
-const post = async (endpoint, body, isFormData = false) => {
-    const options = {
-        method: 'POST',
-        body: isFormData ? body : JSON.stringify(body),
-    };
-    if (!isFormData) {
-        options.headers = { 'Content-Type': 'application/json' };
-    }
+const buildAuthHeaders = (extraHeaders = {}) => {
+    const token = localStorage.getItem('token');
+    return token
+        ? { ...extraHeaders, Authorization: `Bearer ${token}` }
+        : extraHeaders;
+};
+
+const request = async (endpoint, options = {}) => {
     const response = await fetch(`${API_BASE_URL}${endpoint}`, options);
-    const data = await response.json();
-    if (!response.ok) throw new Error(data.error || 'Request gagal');
+    const data = await response.json().catch(() => ({}));
+
+    if (response.status === 401 && endpoint !== '/api/auth/login') {
+        localStorage.removeItem('token');
+        localStorage.removeItem('user');
+    }
+
+    if (!response.ok) {
+        throw new Error(data.error || 'Request gagal');
+    }
     return data;
 };
 
-const get = async (endpoint) => {
-    const response = await fetch(`${API_BASE_URL}${endpoint}`);
-    const data = await response.json();
-    if (!response.ok) throw new Error(data.error || 'Request gagal');
-    return data;
+const post = (endpoint, body, isFormData = false) => {
+    const headers = isFormData
+        ? buildAuthHeaders()
+        : buildAuthHeaders({ 'Content-Type': 'application/json' });
+
+    return request(endpoint, {
+        method: 'POST',
+        headers,
+        body: isFormData ? body : JSON.stringify(body)
+    });
 };
+
+const get = (endpoint) =>
+    request(endpoint, {
+        headers: buildAuthHeaders()
+    });
 
 // Auth
 export const loginUser = (email, password) =>
