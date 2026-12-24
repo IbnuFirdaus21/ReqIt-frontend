@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { jwtDecode } from 'jwt-decode';
 import { loginUser } from '../services/api';
 
 export const useAuth = () => {
@@ -11,9 +12,22 @@ export const useAuth = () => {
     useEffect(() => {
         const token = localStorage.getItem('token');
         const storedUser = localStorage.getItem('user');
+
         if (token && storedUser) {
-            setIsLoggedIn(true);
-            setUser(JSON.parse(storedUser));
+            try {
+                const decoded = jwtDecode(token);
+                const isExpired = typeof decoded?.exp === 'number' && decoded.exp * 1000 <= Date.now();
+                if (isExpired) {
+                    localStorage.removeItem('token');
+                    localStorage.removeItem('user');
+                } else {
+                    setIsLoggedIn(true);
+                    setUser(JSON.parse(storedUser));
+                }
+            } catch {
+                localStorage.removeItem('token');
+                localStorage.removeItem('user');
+            }
         }
         setAuthLoading(false);
     }, []);
