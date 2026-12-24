@@ -1,20 +1,23 @@
 import React from 'react';
+import Reveal from '../common/Reveal';
 import { API_BASE_URL } from '../../constants';
 
 function TodayMenuSection({ todayMenu, onOpenRating }) {
     return (
         <section className="menu-section" id="menu-section">
-            <div className="menu-tabs">
+            <Reveal className="menu-tabs">
                 <span className="active">MAKANAN BERGIZI HARI INI</span>
-            </div>
-            <div className="menu-container">
+            </Reveal>
+            <Reveal key={todayMenu ? 'menu' : 'kosong'} variant="scale" className="menu-container">
                 {todayMenu ? (
                     <div className="menu-card">
-                        {todayMenu.image ? (
-                            <img src={`${API_BASE_URL}${todayMenu.image}`} alt={todayMenu.name} />
-                        ) : (
-                            <img src="assets/img/menu 1.jpg" alt="Menu placeholder" />
-                        )}
+                        <div className="menu-card-media">
+                            {todayMenu.image ? (
+                                <img src={`${API_BASE_URL}${todayMenu.image}`} alt={todayMenu.name} />
+                            ) : (
+                                <img src="assets/img/menu 1.jpg" alt="Menu placeholder" />
+                            )}
+                        </div>
                         <div className="card-info">
                             <h4>{todayMenu.name}</h4>
                             <p>{todayMenu.description}</p>
@@ -22,7 +25,7 @@ function TodayMenuSection({ todayMenu, onOpenRating }) {
                                 className="stars-trigger"
                                 onClick={() => onOpenRating(todayMenu.id, todayMenu.name)}
                             >
-                                ☆☆☆☆☆
+                                {[1, 2, 3, 4, 5].map((star) => <span key={star}>☆</span>)}
                             </div>
                         </div>
                     </div>
@@ -44,7 +47,7 @@ function TodayMenuSection({ todayMenu, onOpenRating }) {
                         </div>
                     </div>
                 )}
-            </div>
+            </Reveal>
         </section>
     );
 }
