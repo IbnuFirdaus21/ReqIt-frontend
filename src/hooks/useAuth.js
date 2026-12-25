@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { jwtDecode } from 'jwt-decode';
-import { loginUser } from '../services/api';
+import { loginUser, SESSION_EXPIRED_EVENT } from '../services/api';
 
 export const useAuth = () => {
     const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -30,6 +30,15 @@ export const useAuth = () => {
             }
         }
         setAuthLoading(false);
+    }, []);
+
+    useEffect(() => {
+        const handleExpired = () => {
+            setIsLoggedIn(false);
+            setUser(null);
+        };
+        window.addEventListener(SESSION_EXPIRED_EVENT, handleExpired);
+        return () => window.removeEventListener(SESSION_EXPIRED_EVENT, handleExpired);
     }, []);
 
     const login = useCallback(async (email, password, requiredRole = null) => {

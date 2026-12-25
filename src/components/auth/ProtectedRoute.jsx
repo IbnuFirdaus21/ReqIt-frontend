@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { jwtDecode } from 'jwt-decode';
+import { SESSION_EXPIRED_EVENT } from '../../services/api';
 
 const clearSession = () => {
     localStorage.removeItem('token');
@@ -40,6 +41,12 @@ const ProtectedRoute = ({ children, requiredRole = 'admin', redirectTo = '/login
             navigate(redirectTo);
         }
     }, [navigate, requiredRole, redirectTo]);
+
+    useEffect(() => {
+        const handleExpired = () => navigate(redirectTo);
+        window.addEventListener(SESSION_EXPIRED_EVENT, handleExpired);
+        return () => window.removeEventListener(SESSION_EXPIRED_EVENT, handleExpired);
+    }, [navigate, redirectTo]);
 
     if (isChecking) return null;
     return isAuthorized ? children : null;

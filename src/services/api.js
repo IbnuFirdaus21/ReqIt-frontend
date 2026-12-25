@@ -7,17 +7,27 @@ const buildAuthHeaders = (extraHeaders = {}) => {
         : extraHeaders;
 };
 
+// Dikirim saat server menolak token, supaya halaman ikut keluar dari akun
+export const SESSION_EXPIRED_EVENT = 'reqit:session-expired';
+
 const request = async (endpoint, options = {}) => {
-    const response = await fetch(`${API_BASE_URL}${endpoint}`, options);
+    let response;
+    try {
+        response = await fetch(`${API_BASE_URL}${endpoint}`, options);
+    } catch {
+        throw new Error('Tidak bisa terhubung ke server. Cek koneksi internet kamu, lalu coba lagi.');
+    }
     const data = await response.json().catch(() => ({}));
 
     if (response.status === 401 && endpoint !== '/api/auth/login') {
         localStorage.removeItem('token');
         localStorage.removeItem('user');
+        window.dispatchEvent(new Event(SESSION_EXPIRED_EVENT));
+        throw new Error('Sesi kamu sudah habis. Silakan login lagi.');
     }
 
     if (!response.ok) {
-        throw new Error(data.error || 'Request gagal');
+        throw new Error(data.error || 'Permintaan gagal. Silakan coba lagi.');
     }
     return data;
 };
@@ -46,6 +56,12 @@ export const loginUser = (email, password) =>
 export const registerUser = ({ email, nis, password, hasAllergy, allergyType, allergiesDetails }) =>
     post('/api/auth/register', { email, nis, password, hasAllergy, allergyType, allergiesDetails });
 
+export const requestPasswordReset = (email) =>
+    post('/api/auth/forgot-password', { email });
+
+export const resetPassword = (token, password) =>
+    post('/api/auth/reset-password', { token, password });
+
 // Menu
 export const fetchTodayMenu = () =>
     get('/api/menus/today');
@@ -57,8 +73,9 @@ export const uploadMenu = (formData) =>
 export const sendRequest = (userId, menuName) =>
     post('/api/requests', { userId, menuName });
 
-export const fetchRequestsSummary = () =>
-    get('/api/requests/summary');
+// range: 'today' | 'week' | 'month' | 'all'
+export const fetchRequestsSummary = (range = 'today') =>
+    get(`/api/requests/summary?range=${range}`);
 
 // Rating
 export const sendRating = (userId, menuId, rating, comment) =>
