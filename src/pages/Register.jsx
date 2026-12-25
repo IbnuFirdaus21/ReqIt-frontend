@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { registerUser } from '../services/api';
+import { allergyLabel } from '../constants/allergies';
 import './Register.css';
 
 function Register() {
@@ -11,7 +12,7 @@ function Register() {
         nis: '',
         password: '',
         confirmPassword: '',
-        allergies: []
+        allergies: ''
     });
     const [hasAllergy, setHasAllergy] = useState(false);
     const [allergyType, setAllergyType] = useState('');
@@ -32,19 +33,8 @@ function Register() {
         setHasAllergy(isYes);
         if (!isYes) {
             setAllergyType('');
-            setFormData(prev => ({ ...prev, allergies: [] }));
+            setFormData(prev => ({ ...prev, allergies: '' }));
         }
-    };
-
-    const handleAllergyInput = (e) => {
-        const allergiesArray = e.target.value
-            .split(',')
-            .map(item => item.trim())
-            .filter(Boolean);
-        setFormData(prev => ({
-            ...prev,
-            allergies: allergiesArray
-        }));
     };
 
     const handleSubmit = async (e) => {
@@ -67,23 +57,29 @@ function Register() {
             return;
         }
 
-        if (hasAllergy && formData.allergies.length === 0) {
+        if (hasAllergy && !formData.allergies.trim()) {
             setError('Mohon sebutkan minimal satu alergi atau makanan yang tidak disukai');
             return;
         }
 
         setLoading(true);
         try {
-            await registerUser({
+            const { allergies = [] } = await registerUser({
                 email: formData.email,
                 nis: formData.nis,
                 password: formData.password,
                 hasAllergy,
                 allergyType: hasAllergy ? allergyType : null,
-                allergiesDetails: formData.allergies.join(', ')
+                allergiesDetails: formData.allergies
             });
-            setSuccessMessage('Registrasi berhasil! Mengalihkan ke halaman login...');
-            setTimeout(() => navigate('/login'), 1200);
+            if (allergies.length > 0) {
+                // Beri waktu untuk memeriksa alergi yang tercatat
+                setSuccessMessage(`Registrasi berhasil! Alergi tercatat: ${allergies.map(allergyLabel).join(', ')}. Mengalihkan ke halaman login...`);
+                setTimeout(() => navigate('/login'), 4000);
+            } else {
+                setSuccessMessage('Registrasi berhasil! Mengalihkan ke halaman login...');
+                setTimeout(() => navigate('/login'), 1200);
+            }
         } catch (err) {
             setError(err.message || 'Terjadi kesalahan');
         } finally {
@@ -241,15 +237,18 @@ function Register() {
                                 <div className="input-group">
                                     <input
                                         type="text"
-                                        placeholder="Sebutkan alergi (pisahkan dengan koma, contoh: susu, telur, kacang)"
-                                        onChange={handleAllergyInput}
+                                        name="allergies"
+                                        placeholder="Sebutkan alergi atau makanannya"
+                                        maxLength={300}
+                                        value={formData.allergies}
+                                        onChange={handleChange}
                                     />
-                                    <small className="input-hint">Contoh: susu, telur, kacang tanah</small>
+                                    <small className="input-hint">Pisahkan dengan koma. Contoh: susu, telur, nanas</small>
                                 </div>
                             </>
                         )}
 
-                        <button type="submit" className="btn-submit" disabled={loading}>
+                        <button type="submit" className="btn-submit" disabled={loading || Boolean(successMessage)}>
                             {loading ? 'Processing...' : 'Daftar'}
                         </button>
                     </form>
