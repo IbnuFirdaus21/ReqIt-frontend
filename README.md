@@ -65,6 +65,6 @@ The application should open at http://localhost:3000.
 
 ## Notes
 
-- The frontend expects the backend API to be available at the URL defined in REACT_APP_API_URL.
+- The frontend expects the backend API to be available at the URL defined in REACT_APP_API_URL. Production builds use `.env.production`.
 - If you deploy the app, update the API base URL accordingly.
 - Firebase deployment configuration is already included in firebase.json.
