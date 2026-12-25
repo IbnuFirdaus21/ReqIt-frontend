@@ -82,14 +82,7 @@ function Login() {
                                 {showPassword ? '🙈' : '👁️'}
                             </span>
                         </div>
-                        <button
-                            type="button"
-                            className="forgot-pass"
-                            style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', marginLeft: 'auto', display: 'block' }}
-                            onClick={() => setError('Fitur recover password belum tersedia. Hubungi admin sekolah.')}
-                        >
-                            Recover Password ?
-                        </button>
+                        <Link to="/forgot-password" className="forgot-pass">Lupa password?</Link>
                         <button type="submit" className="btn-submit" disabled={loading}>
                             {loading ? 'Processing...' : 'Sign In'}
                         </button>

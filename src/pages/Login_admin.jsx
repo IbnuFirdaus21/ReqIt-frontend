@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
 import './Login_admin.css';
 
@@ -59,14 +59,7 @@ function Login_admin() {
 
                     {error && <p key={error} className="error-message">{error}</p>}
 
-                    <button
-                        type="button"
-                        className="recover-link"
-                        style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', margin: '25px auto' }}
-                        onClick={() => setError('Fitur recover password belum tersedia')}
-                    >
-                        Recover Password ?
-                    </button>
+                    <Link to="/forgot-password" state={{ from: '/login_admin' }} className="recover-link">Lupa password?</Link>
 
                     <button type="submit" className="btn-login" disabled={loading}>
                         {loading ? 'Signing in...' : 'Sign in'}
