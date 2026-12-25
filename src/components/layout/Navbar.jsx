@@ -68,14 +68,17 @@ function Navbar({ isLoggedIn, onLogout }) {
                 className={`nav-overlay ${isMenuOpen ? 'open' : ''}`}
                 onClick={handleCloseMenu}
             />
-            <div
+            <button
+                type="button"
+                aria-label={isMenuOpen ? 'Tutup menu' : 'Buka menu'}
+                aria-expanded={isMenuOpen}
                 className={`hamburger ${isMenuOpen ? 'open' : ''}`}
                 onClick={handleToggleMenu}
             >
                 <span></span>
                 <span></span>
                 <span></span>
-            </div>
+            </button>
         </nav>
     );
 }
