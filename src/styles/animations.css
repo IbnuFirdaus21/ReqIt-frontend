@@ -196,8 +196,8 @@
 .feedback-container textarea:focus { box-shadow: 0 0 0 4px rgba(63, 111, 78, 0.12); }
 
 /* ---------- Footer ---------- */
-.footer-col a { transition: opacity 0.25s ease, transform 0.25s var(--ease-out); }
-.footer-col a:hover { opacity: 1; transform: translateX(4px); }
+.footer-col a, .footer-link { transition: opacity 0.25s ease, transform 0.25s var(--ease-out); }
+.footer-col a:hover, .footer-link:hover { opacity: 1; transform: translateX(4px); }
 .footer-col .app-downloads a:hover { transform: none; }
 .app-downloads img { transition: transform 0.3s var(--ease-pop); }
 .app-downloads img:hover { transform: translateY(-4px) scale(1.15); }
@@ -222,9 +222,9 @@
 .login-modal button:hover { transform: translateY(-2px); }
 .login-modal button:active { transform: scale(0.97); }
 
-.star-select span { display: inline-block; cursor: pointer; transition: transform 0.2s var(--ease-pop); }
-.star-select span:hover { transform: scale(1.25); }
-.star-select span.active { animation: star-pop 0.35s ease; }
+.star-select button { transition: transform 0.2s var(--ease-pop); }
+.star-select button:hover { transform: scale(1.25); }
+.star-select button.active { animation: star-pop 0.35s ease; }
 
 /* ---------- Chatbot ---------- */
 .chat-popup {
@@ -351,8 +351,6 @@
 .admin-dashboard .msg-card:nth-child(n+6), .stat-card:nth-child(n+6), .allergy-row:nth-child(n+6) { animation-delay: 0.3s; }
 
 .admin-dashboard .msg-card:hover { box-shadow: 0 16px 36px rgba(0, 0, 0, 0.09); }
-.admin-dashboard .msg-arrow { transition: transform 0.3s var(--ease-out), color 0.3s ease; }
-.admin-dashboard .msg-card:hover .msg-arrow { transform: translate(5px, -50%); color: #6B9080; }
 
 .stat-card { transition: transform 0.3s var(--ease-out); }
 .stat-card:hover { transform: translateY(-4px); }
