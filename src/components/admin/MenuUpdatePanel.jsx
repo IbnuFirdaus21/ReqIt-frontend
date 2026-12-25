@@ -1,5 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { uploadMenu } from '../../services/api';
+import { fetchTodayMenu, uploadMenu } from '../../services/api';
+import { API_BASE_URL } from '../../constants';
+import { useSubmit } from '../../hooks/useSubmit';
 
 function MenuUpdatePanel({ isActive }) {
     const [menuForm, setMenuForm] = useState({
@@ -9,7 +11,21 @@ function MenuUpdatePanel({ isActive }) {
     });
     const [previewUrl, setPreviewUrl] = useState('');
     const [menuSubmitMessage, setMenuSubmitMessage] = useState('');
+    const [currentMenu, setCurrentMenu] = useState(null);
     const fileInputRef = useRef(null);
+
+    // Isi form dengan menu hari ini supaya admin tahu apa yang sudah tayang
+    const loadCurrentMenu = async () => {
+        const menu = await fetchTodayMenu();
+        setCurrentMenu(menu);
+        if (menu) {
+            setMenuForm({ name: menu.name, description: menu.description, image: null });
+        }
+    };
+
+    useEffect(() => {
+        loadCurrentMenu().catch(err => console.error('Gagal memuat menu hari ini:', err));
+    }, []);
 
     useEffect(() => {
         if (!menuForm.image) {
@@ -38,8 +54,7 @@ function MenuUpdatePanel({ isActive }) {
         }
     };
 
-    const handleMenuSubmit = async (e) => {
-        e.preventDefault();
+    const [submitMenu, isUploading] = useSubmit(async () => {
         setMenuSubmitMessage('');
 
         if (!menuForm.name || !menuForm.description) {
@@ -57,23 +72,35 @@ function MenuUpdatePanel({ isActive }) {
         try {
             await uploadMenu(formData);
             setMenuSubmitMessage('Menu berhasil diperbarui!');
-            setMenuForm({ name: '', description: '', image: null });
             if (fileInputRef.current) fileInputRef.current.value = '';
+            await loadCurrentMenu().catch(() => {});
         } catch (err) {
             setMenuSubmitMessage(err.message || 'Gagal mengunggah menu.');
         }
+    });
+
+    const handleMenuSubmit = (e) => {
+        e.preventDefault();
+        submitMenu();
     };
+
+    const imageUrl = previewUrl || (currentMenu?.image ? `${API_BASE_URL}${currentMenu.image}` : '');
 
     return (
         <div className={`content-area ${isActive ? 'active' : ''}`}>
             <h2 className="page-title">Menu Update</h2>
+            <p className="menu-status">
+                {currentMenu
+                    ? 'Menu hari ini sudah tayang. Mengunggah lagi akan mengubah menu tersebut.'
+                    : 'Menu hari ini belum diunggah.'}
+            </p>
             <form onSubmit={handleMenuSubmit} className="menu-form-grid">
                 <div className="chart-container image-upload-section">
                     <h4 className="section-title">Gambar Menu</h4>
                     <div className="image-placeholder">
-                        {previewUrl ? (
+                        {imageUrl ? (
                             <img
-                                src={previewUrl}
+                                src={imageUrl}
                                 alt="Preview"
                                 style={{ maxWidth: '100%', maxHeight: '100%', borderRadius: '15px' }}
                             />
@@ -94,7 +121,7 @@ function MenuUpdatePanel({ isActive }) {
                         className="btn-add-image"
                         onClick={() => fileInputRef.current?.click()}
                     >
-                        Tambah
+                        {imageUrl ? 'Ganti gambar' : 'Tambah'}
                     </button>
                 </div>
 
@@ -105,6 +132,7 @@ function MenuUpdatePanel({ isActive }) {
                         type="text"
                         name="name"
                         placeholder="Masukkan Nama Menu"
+                        maxLength={100}
                         className="form-input"
                         value={menuForm.name}
                         onChange={handleMenuChange}
@@ -115,12 +143,15 @@ function MenuUpdatePanel({ isActive }) {
                         rows="5"
                         name="description"
                         placeholder="Deskripsi"
+                        maxLength={500}
                         className="form-textarea"
                         value={menuForm.description}
                         onChange={handleMenuChange}
                         required
                     />
-                    <button type="submit" className="btn-upload">Unggah</button>
+                    <button type="submit" className="btn-upload" disabled={isUploading}>
+                        {isUploading ? 'Mengunggah...' : 'Unggah'}
+                    </button>
                     {menuSubmitMessage && (
                         <p key={menuSubmitMessage} className={menuSubmitMessage.includes('berhasil') ? 'notice-ok' : 'notice-error'} style={{ marginTop: '10px', color: menuSubmitMessage.includes('berhasil') ? 'green' : 'red' }}>
                             {menuSubmitMessage}

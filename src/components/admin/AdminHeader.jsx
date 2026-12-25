@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 
-function AdminHeader({ user, onLogout }) {
+function AdminHeader({ user, onLogout, showSearch, searchQuery, onSearchChange }) {
     const [showAvatarMenu, setShowAvatarMenu] = useState(false);
     const dropdownRef = useRef(null);
 
@@ -16,10 +16,18 @@ function AdminHeader({ user, onLogout }) {
 
     return (
         <header>
-            <div className="search-bar">
-                <i className="fas fa-search"></i>
-                <input type="text" placeholder="Search" />
-            </div>
+            {showSearch && (
+                <div className="search-bar">
+                    <i className="fas fa-search"></i>
+                    <input
+                        type="search"
+                        placeholder="Cari nama, NIS, email, atau isi pesan"
+                        aria-label="Cari"
+                        value={searchQuery}
+                        onChange={(e) => onSearchChange(e.target.value)}
+                    />
+                </div>
+            )}
             <div className="header-right">
                 <div ref={dropdownRef} className="admin-avatar-dropdown">
                     <button

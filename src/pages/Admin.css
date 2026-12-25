@@ -84,6 +84,7 @@
 
 /* ========== HEADER (hanya di dalam admin) ========== */
 .admin-dashboard header {
+  flex-shrink: 0;
   height: 80px;
   background: white;
   display: flex;
@@ -180,6 +181,7 @@
 }
 
 .admin-dashboard .header-right {
+  margin-left: auto;
   display: flex;
   align-items: center;
   gap: 25px;
@@ -260,9 +262,54 @@
   margin-bottom: 20px;
 }
 
-.admin-dashboard .date-badge span {
+.admin-dashboard select.date-badge {
+  padding: 8px 12px;
+  border: none;
+  font-family: inherit;
   font-size: 14px;
   font-weight: 600;
+  cursor: pointer;
+}
+
+.admin-dashboard .chart-empty {
+  padding: 80px 20px;
+  text-align: center;
+  color: #888;
+}
+
+.admin-load-error {
+  margin: 20px 40px 0;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: #fff1f1;
+  color: #c0392b;
+  font-size: 14px;
+}
+
+.admin-dashboard .menu-status {
+  margin-bottom: 4px;
+  color: #666;
+  font-size: 14px;
+}
+
+.admin-dashboard .msg-menu {
+  margin-top: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #2D6A4F;
+}
+
+/* Saat mencari, langsung tampilkan tabel hasilnya */
+.admin-dashboard .is-searching .stat-card,
+.admin-dashboard .is-searching .panel-block:not(:last-child) {
+  display: none;
+}
+
+.allergy-note {
+  display: block;
+  margin-top: 4px;
+  color: #777;
+  overflow-wrap: anywhere;
 }
 
 .admin-dashboard .bar-chart {
@@ -434,7 +481,6 @@
   display: flex;
   flex-direction: column;
   position: relative;
-  cursor: pointer;
   transition: 0.3s;
 }
 
@@ -483,14 +529,6 @@
   color: #666;
   margin-top: 10px;
   font-weight: 500;
-}
-
-.admin-dashboard .msg-arrow {
-  position: absolute;
-  right: 25px;
-  top: 50%;
-  transform: translateY(-50%);
-  color: #ddd;
 }
 
 /* ========== RESPONSIVE ========== */

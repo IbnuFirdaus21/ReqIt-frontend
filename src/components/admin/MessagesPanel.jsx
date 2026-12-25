@@ -1,4 +1,5 @@
 import React from 'react';
+import { matchesSearch } from '../../utils/search';
 
 const renderStars = (rating) => {
     const numRating = Number(rating) || 0;
@@ -10,7 +11,12 @@ const renderStars = (rating) => {
     ));
 };
 
-function MessagesPanel({ isActive, activeTab, onSelectPage, ratingData, suggestionData }) {
+function MessagesPanel({ isActive, activeTab, onSelectPage, ratingData, suggestionData, searchQuery }) {
+    const ratings = (ratingData || []).filter(item =>
+        matchesSearch(searchQuery, item.email, item.comment, item.menu_name));
+    const suggestions = (suggestionData || []).filter(item =>
+        matchesSearch(searchQuery, item.email, item.message));
+
     return (
         <div className={`content-area ${isActive ? 'active' : ''}`}>
             <div className="tabs">
@@ -30,8 +36,8 @@ function MessagesPanel({ isActive, activeTab, onSelectPage, ratingData, suggesti
 
             {activeTab === 'penilaian' && (
                 <div className="message-grid">
-                    {ratingData && ratingData.length > 0 ? (
-                        ratingData.map((item) => (
+                    {ratings.length > 0 ? (
+                        ratings.map((item) => (
                             <div key={item.id} className="msg-card">
                                 <div className="msg-header">
                                     <div className="avatar" style={{ background: '#4CC9F0' }}>
@@ -42,25 +48,23 @@ function MessagesPanel({ isActive, activeTab, onSelectPage, ratingData, suggesti
                                         <span className="timestamp">{new Date(item.created_at).toLocaleString()}</span>
                                     </div>
                                 </div>
+                                {item.menu_name && <p className="msg-menu">{item.menu_name}</p>}
                                 <div className="stars">
                                     {renderStars(item.rating)}
                                 </div>
                                 <p className="msg-body">{item.comment || 'Tidak ada komentar'}</p>
-                                <div className="msg-arrow">
-                                    <i className="fas fa-chevron-right"></i>
-                                </div>
                             </div>
                         ))
                     ) : (
-                        <p style={{ padding: '20px' }}>Belum ada penilaian.</p>
+                        <p style={{ padding: '20px' }}>{searchQuery ? 'Tidak ada penilaian yang cocok.' : 'Belum ada penilaian.'}</p>
                     )}
                 </div>
             )}
 
             {activeTab === 'saran' && (
                 <div className="message-grid">
-                    {suggestionData && suggestionData.length > 0 ? (
-                        suggestionData.map((item) => (
+                    {suggestions.length > 0 ? (
+                        suggestions.map((item) => (
                             <div key={item.id} className="msg-card">
                                 <div className="msg-header">
                                     <div className="avatar" style={{ background: '#9B5DE5' }}>
@@ -72,13 +76,10 @@ function MessagesPanel({ isActive, activeTab, onSelectPage, ratingData, suggesti
                                     </div>
                                 </div>
                                 <p className="msg-body">{item.message}</p>
-                                <div className="msg-arrow">
-                                    <i className="fas fa-chevron-right"></i>
-                                </div>
                             </div>
                         ))
                     ) : (
-                        <p style={{ padding: '20px' }}>Belum ada saran.</p>
+                        <p style={{ padding: '20px' }}>{searchQuery ? 'Tidak ada saran yang cocok.' : 'Belum ada saran.'}</p>
                     )}
                 </div>
             )}

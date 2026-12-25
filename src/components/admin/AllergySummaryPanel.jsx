@@ -1,5 +1,7 @@
 import React from 'react';
 import CountUp from '../common/CountUp';
+import { allergyLabel, allergyListLabel } from '../../constants/allergies';
+import { matchesSearch } from '../../utils/search';
 
 const cardStyle = (borderColor = '#e8f5e9') => ({
     background: 'white',
@@ -18,11 +20,20 @@ const tableHeaderStyle = {
     borderBottom: '1px solid #eee'
 };
 
-function AllergySummaryPanel({ isActive, allergySummary }) {
+function AllergySummaryPanel({ isActive, allergySummary, searchQuery }) {
     const totalStudents = allergySummary?.totalAllergyStudents || 0;
+    const students = (allergySummary?.allergyUsers || []).filter(student => matchesSearch(
+        searchQuery,
+        student.nis,
+        student.full_name,
+        student.class,
+        student.email,
+        student.allergy_note,
+        allergyListLabel(student.allergies_details)
+    ));
 
     return (
-        <div className={`content-area ${isActive ? 'active' : ''}`}>
+        <div className={`content-area ${isActive ? 'active' : ''} ${searchQuery ? 'is-searching' : ''}`}>
             <h2 style={{ marginBottom: '24px', color: '#2D6A4F' }}>
                 Data Alergi Siswa
             </h2>
@@ -67,8 +78,8 @@ function AllergySummaryPanel({ isActive, allergySummary }) {
                                 <p style={{ fontSize: '36px', fontWeight: '700', color: '#3F6F4E', margin: '0 0 6px' }}>
                                     <CountUp value={item.total} isActive={isActive} />
                                 </p>
-                                <p style={{ fontSize: '12px', color: '#888', margin: 0, textTransform: 'capitalize' }}>
-                                    {item.allergy}
+                                <p style={{ fontSize: '12px', color: '#888', margin: 0 }}>
+                                    {allergyLabel(item.allergy)}
                                 </p>
                             </div>
                         ))}
@@ -92,8 +103,8 @@ function AllergySummaryPanel({ isActive, allergySummary }) {
                             return (
                                 <div key={index} style={{ marginBottom: '14px' }}>
                                     <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '5px' }}>
-                                        <span style={{ fontSize: '13px', textTransform: 'capitalize', color: '#444' }}>
-                                            {item.allergy}
+                                        <span style={{ fontSize: '13px', color: '#444' }}>
+                                            {allergyLabel(item.allergy)}
                                         </span>
                                         <span style={{ fontSize: '13px', fontWeight: '600', color: '#2D6A4F' }}>
                                             {item.total} siswa
@@ -139,7 +150,7 @@ function AllergySummaryPanel({ isActive, allergySummary }) {
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    {allergySummary.allergyUsers?.map((student, index) => (
+                                    {students.map((student, index) => (
                                         <tr key={index} className="allergy-row" style={{ borderBottom: '1px solid #f5f5f5' }}>
                                             <td style={{ padding: '12px 16px', color: '#888' }}>
                                                 {student.nis}
@@ -160,7 +171,12 @@ function AllergySummaryPanel({ isActive, allergySummary }) {
                                                 </span>
                                             </td>
                                             <td style={{ padding: '12px 16px', color: '#555' }}>
-                                                {student.allergies_details}
+                                                {allergyListLabel(student.allergies_details)}
+                                                {student.allergy_note && (
+                                                    <small className="allergy-note">
+                                                        Ditulis siswa: “{student.allergy_note}”
+                                                    </small>
+                                                )}
                                             </td>
                                             <td style={{ padding: '12px 16px' }}>
                                                 <span style={{
@@ -177,6 +193,13 @@ function AllergySummaryPanel({ isActive, allergySummary }) {
                                             </td>
                                         </tr>
                                     ))}
+                                    {students.length === 0 && (
+                                        <tr>
+                                            <td colSpan={5} style={{ padding: '16px', color: '#888' }}>
+                                                {searchQuery ? 'Tidak ada siswa yang cocok.' : 'Belum ada siswa dengan alergi.'}
+                                            </td>
+                                        </tr>
+                                    )}
                                 </tbody>
                             </table>
                         </div>
