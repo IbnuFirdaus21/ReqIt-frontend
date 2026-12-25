@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
 import Reveal from '../common/Reveal';
 import { sendRequest } from '../../services/api';
+import { useSubmit } from '../../hooks/useSubmit';
 
 function MenuRequestSection({ isLoggedIn, user, onRequireAuth }) {
     const [requestMessage, setRequestMessage] = useState('');
     const [requestNotif, setRequestNotif] = useState('');
 
-    const handleSendRequest = async () => {
+    const [handleSendRequest, isSending] = useSubmit(async () => {
         if (!isLoggedIn || !user) {
             onRequireAuth();
             return;
@@ -23,7 +24,7 @@ function MenuRequestSection({ isLoggedIn, user, onRequireAuth }) {
         } catch (err) {
             setRequestNotif(err.message || 'Terjadi kesalahan.');
         }
-    };
+    });
 
     return (
         <section className="request" id="request">
@@ -32,6 +33,7 @@ function MenuRequestSection({ isLoggedIn, user, onRequireAuth }) {
                 <input
                     type="text"
                     placeholder="Tulis permintaan anda"
+                    maxLength={100}
                     value={requestMessage}
                     onChange={(e) => setRequestMessage(e.target.value)}
                     onFocus={onRequireAuth}
@@ -39,7 +41,7 @@ function MenuRequestSection({ isLoggedIn, user, onRequireAuth }) {
                         if (e.key === 'Enter') handleSendRequest();
                     }}
                 />
-                <button className="btn-send" type="button" onClick={handleSendRequest}>➤</button>
+                <button className="btn-send" type="button" aria-label="Kirim request" disabled={isSending} onClick={() => handleSendRequest()}>➤</button>
             </Reveal>
             {requestNotif && (
                 <p key={requestNotif} className={requestNotif.includes('berhasil') ? 'notice-ok' : 'notice-error'} style={{ color: requestNotif.includes('berhasil') ? 'green' : 'red', marginTop: '10px' }}>

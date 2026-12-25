@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
 import Reveal from '../common/Reveal';
 import { sendFeedback } from '../../services/api';
+import { useSubmit } from '../../hooks/useSubmit';
 
 function FeedbackSection({ isLoggedIn, user, onRequireAuth }) {
     const [feedbackText, setFeedbackText] = useState('');
     const [feedbackMessage, setFeedbackMessage] = useState('');
 
-    const handleSendFeedback = async () => {
+    const [handleSendFeedback, isSending] = useSubmit(async () => {
         if (!isLoggedIn || !user) {
             onRequireAuth();
             return;
@@ -23,7 +24,7 @@ function FeedbackSection({ isLoggedIn, user, onRequireAuth }) {
         } catch (err) {
             setFeedbackMessage(err.message || 'Terjadi kesalahan.');
         }
-    };
+    });
 
     return (
         <section className="feedback" id="feedback">
@@ -34,6 +35,7 @@ function FeedbackSection({ isLoggedIn, user, onRequireAuth }) {
                 </p>
                 <textarea
                     placeholder="Tulis saran atau masukan kamu di sini..."
+                    maxLength={1000}
                     value={feedbackText}
                     onChange={(e) => setFeedbackText(e.target.value)}
                     onFocus={onRequireAuth}
@@ -45,8 +47,8 @@ function FeedbackSection({ isLoggedIn, user, onRequireAuth }) {
                         }
                     }}
                 />
-                <button className="btn-submit" type="button" onClick={handleSendFeedback}>
-                    Kirim Saran
+                <button className="btn-submit" type="button" disabled={isSending} onClick={() => handleSendFeedback()}>
+                    {isSending ? 'Mengirim...' : 'Kirim Saran'}
                 </button>
                 {feedbackMessage && (
                     <p key={feedbackMessage} className={feedbackMessage.includes('berhasil') ? 'notice-ok' : 'notice-error'} style={{

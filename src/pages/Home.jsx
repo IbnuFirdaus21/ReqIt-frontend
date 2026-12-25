@@ -16,6 +16,7 @@ import ChatbotWidget from '../components/home/ChatbotWidget';
 function Home() {
     const { isLoggedIn, user, logout } = useAuth();
     const [todayMenu, setTodayMenu] = useState(null);
+    const [menuLoadError, setMenuLoadError] = useState(false);
     const [ratingTargetMenu, setRatingTargetMenu] = useState({ id: null, name: '' });
     const [showRatingModal, setShowRatingModal] = useState(false);
     const [showHelpModal, setShowHelpModal] = useState(false);
@@ -31,6 +32,7 @@ function Home() {
                 }
             } catch (err) {
                 console.error('Gagal memuat menu:', err);
+                setMenuLoadError(true);
             }
         };
         loadMenu();
@@ -61,7 +63,7 @@ function Home() {
             <Navbar isLoggedIn={isLoggedIn} onLogout={() => logout('/')} />
             <HeroSection />
             <AboutSection />
-            <TodayMenuSection todayMenu={todayMenu} onOpenRating={handleOpenRating} />
+            <TodayMenuSection todayMenu={todayMenu} hasLoadError={menuLoadError} onOpenRating={handleOpenRating} />
             <MenuRequestSection isLoggedIn={isLoggedIn} user={user} onRequireAuth={requireAuth} />
             <FeedbackSection isLoggedIn={isLoggedIn} user={user} onRequireAuth={requireAuth} />
             <Footer onOpenHelp={() => setShowHelpModal(true)} />
